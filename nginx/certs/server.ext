@@ -1,0 +1,9 @@
+basicConstraints=CA:FALSE
+keyUsage=digitalSignature,keyEncipherment
+extendedKeyUsage=serverAuth
+subjectAltName=@alt_names
+
+[alt_names]
+DNS.1=nexus.example.com
+DNS.2=registry.example.com
+DNS.3=docker.example.com

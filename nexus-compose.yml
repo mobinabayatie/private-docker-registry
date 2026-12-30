@@ -1,0 +1,23 @@
+services:
+  nexus:
+    image: sonatype/nexus3:3.99.3-ubi
+    container_name: nexus
+    restart: unless-stopped
+
+    ports:
+      - "8089:8089"
+      - "5001:5001"
+      - "5003:5003"
+
+    volumes:
+      - ./nexus-data:/nexus-data
+
+    mem_limit: 3g
+    cpus: 2
+
+    networks:
+      - nexus-network
+networks:
+    nexus-network:
+      name: nexus-network
+      driver: bridge
